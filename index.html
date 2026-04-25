@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SkillCode</title>
+<style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillCode</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#0b0f1a;
+    color:#d9e4f2;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* NAV */
+nav{
+    background:#120814;
+    border-bottom:1px solid #3a0f18;
+    padding:0 2rem;
+    display:flex;
+    align-items:center;
+    gap:2rem;
+    height:56px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav-logo{
+    font-size:1.3rem;
+    font-weight:700;
+    color:#fff;
+    letter-spacing:1px;
+}
+
+.nav-logo span{
+    color:#b11226;
+}
+
+.nav-links{
+    display:flex;
+    gap:1.5rem;
+    font-size:.85rem;
+}
+
+.nav-links a{
+    color:#d9e4f2;
+    opacity:.75;
+    transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    opacity:1;
+    color:#fff;
+}
+
+.nav-search{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    background:#16213a;
+    border:1px solid #24385a;
+    border-radius:4px;
+    overflow:hidden;
+}
+
+.nav-search input{
+    background:transparent;
+    border:none;
+    outline:none;
+    color:#fff;
+    padding:6px 12px;
+    width:220px;
+}
+
+.nav-search button{
+    background:#b11226;
+    border:none;
+    color:#fff;
+    padding:6px 12px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    height:420px;
+    background:linear-gradient(
+        135deg,
+        #0b1020 0%,
+        #102347 45%,
+        #3d0713 100%
+    );
+    overflow:hidden;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to right,
+        rgba(11,15,26,1) 35%,
+        transparent 70%
+    );
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding:3rem 2rem;
+    max-width:600px;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:#b11226;
+    color:#fff;
+    font-size:.7rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:4px;
+    margin-bottom:1rem;
+}
+
+.hero-title{
+    font-size:2.2rem;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:.8rem;
+}
+
+.hero-desc{
+    color:#b8c7dd;
+    line-height:1.6;
+    margin-bottom:1.5rem;
+}
+
+.hero-btns{
+    display:flex;
+    gap:.8rem;
+}
+
+.btn-primary{
+    background:#b11226;
+    color:#fff;
+    border:none;
+    padding:10px 22px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.btn-secondary{
+    background:transparent;
+    color:#d9e4f2;
+    border:1px solid #2c4672;
+    padding:10px 22px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+/* SECTION */
+.section{
+    padding:2rem;
+}
+
+.section-title{
+    font-size:1.2rem;
+    color:#fff;
+    margin-bottom:1rem;
+}
+
+.filters{
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap;
+}
+
+.filter-btn{
+    background:#16213a;
+    border:1px solid #24385a;
+    color:#b8c7dd;
+    padding:6px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:#b11226;
+    border-color:#b11226;
+    color:#fff;
+}
+
+/* GRID */
+.game-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:1rem;
+}
+
+.game-card{
+    background:#121a2d;
+    border:1px solid #24385a;
+    border-radius:8px;
+    overflow:hidden;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.game-card:hover{
+    transform:translateY(-4px);
+    border-color:#d11f38;
+    box-shadow:0 8px 24px rgba(177,18,38,.25);
+}
+
+.card-image{
+    height:140px;
+    background:#16213a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2rem;
+}
+
+.game-card-body{
+    padding:1rem;
+}
+
+.game-card-title{
+    font-weight:600;
+    color:#fff;
+    margin-bottom:.5rem;
+}
+
+.game-card-price{
+    color:#52d98c;
+    font-weight:600;
+}
+
+/* FOOTER */
+footer{
+    background:#120814;
+    border-top:1px solid #3a0f18;
+    padding:1.5rem;
+    text-align:center;
+    color:#8aa0c2;
+    margin-top:2rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">Skill<span>Code</span></div>
+
+    <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Library</a>
+        <a href="#">About</a>
+    </div>
+
+    <div class="nav-search">
+        <input type="text" placeholder="Search games...">
+        <button>Search</button>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="hero-tag">Featured</div>
+
+        <div class="hero-title">
+            The Farmer Was Replaced
+        </div>
+
+        <div class="hero-desc">
+            Program a drone to automate farming using Python-like code.
+            Solve algorithmic puzzles, manage crops and optimize your farm
+            using real programming logic.
+        </div>
+
+        <div class="hero-btns">
+            <button class="btn-primary">View Game</button>
+            <button class="btn-secondary">Add to Wishlist</button>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        Browse by Category
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Programming</button>
+        <button class="filter-btn">Logic</button>
+        <button class="filter-btn">Simulation</button>
+        <button class="filter-btn">Hacking</button>
+        <button class="filter-btn">Puzzle</button>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">
+        All Games
+    </div>
+
+    <div class="game-grid">
+
+        <div class="game-card">
+            <div class="card-image">🎮</div>
+            <div class="game-card-body">
+                <div class="game-card-title">
+                    The Farmer Was Replaced
+                </div>
+                <div class="game-card-price">
+                    $9.99
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="card-image">💻</div>
+            <div class="game-card-body">
+                <div class="game-card-title">
+                    Hacknet
+                </div>
+                <div class="game-card-price">
+                    $4.99
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <div class="card-image">🧠</div>
+            <div class="game-card-body">
+                <div class="game-card-title">
+                    Human Resource Machine
+                </div>
+                <div class="game-card-price">
+                    $9.99
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    SkillCode © 2026 — Aprender programação de forma dinâmica e inteligente
+</footer>
+
+</body>
+</html>
+
+function cardHTML(g){
+  const tags=g.tags.map(t=>`<span>${t}</span>`).join('');
+  const price=g.free?'<span style="color:#4dc88a;font-size:.8rem;font-weight:600">Free</span>':`<span style="color:#4dc88a;font-size:.8rem;font-weight:600">${g.price}</span>`;
+  return `<div class="game-card" onclick="openDetail(${g.id})">
+    <div style="height:130px;background:${colors[g.id%colors.length]};display:flex;align-items:center;justify-content:center;font-size:2.5rem">🎮</div>
+    <div class="game-card-body">
+      <div class="game-card-title">${g.title}</div>
+      <div class="game-card-tags">${tags}</div>
+      <div class="game-card-rating">${g.rating}</div>
+      ${price}
+    </div>
+  </div>`;
+}
+
+function renderGrid(list){
+  const el=document.getElementById('gameGrid');
+  el.innerHTML=list.length?list.map(cardHTML).join(''):'<p style="color:#4a5568;font-size:.9rem">No games found.</p>';
+}
+
+function filterGames(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  let list=activeFilter==='all'?games:games.filter(g=>g.tags.includes(activeFilter));
+  if(q)list=list.filter(g=>g.title.toLowerCase().includes(q)||g.tags.some(t=>t.includes(q)));
+  document.getElementById('gridLabel').textContent=q?`Results for "${q}"`:activeFilter==='all'?'All Games':activeFilter.charAt(0).toUpperCase()+activeFilter.slice(1)+' Games';
+  renderGrid(list);
+}
+
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  filterGames();
+}
+
+function openDetail(id){
+  const g=games[id];currentGame=g;
+  document.getElementById('dImg').src='';
+  document.getElementById('dTitle').textContent=g.title;
+  document.getElementById('dTags').innerHTML=g.tags.map(t=>`<span>${t}</span>`).join('');
+  document.getElementById('dRating').textContent=g.rating;
+  document.getElementById('dFree').style.display=g.free?'inline-block':'none';
+  document.getElementById('dDesc').textContent=g.desc;
+  document.getElementById('dFeatures').innerHTML=g.features.map(f=>`<div class="detail-feature">${f}</div>`).join('');
+  document.getElementById('dPrice').textContent=g.free?'Free':g.price;
+  document.getElementById('dImg').parentElement.style.background=colors[id%colors.length];
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closeDetail(e){if(e.target===document.getElementById('overlay'))document.getElementById('overlay').classList.remove('active');}
+
+function addToLibrary(){
+  if(currentGame&&!library.find(g=>g.id===currentGame.id)){
+    library.push(currentGame);
+    renderLibrary();
+    const btn=document.querySelector('.detail-actions .btn-secondary');
+    btn.textContent='✓ In Library';btn.style.color='#4dc88a';
+  }
+}
+
+function renderLibrary(){
+  const el=document.getElementById('libraryGrid');
+  const empty=document.getElementById('libraryEmpty');
+  if(library.length){el.innerHTML=library.map(cardHTML).join('');empty.style.display='none';}
+  else{el.innerHTML='';empty.style.display='block';}
+}
+
+function showPage(name,link){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  link.classList.add('active');
+  if(name==='library')renderLibrary();
+}
+
+renderGrid(games);
+</script>
+</body>
+</html>
